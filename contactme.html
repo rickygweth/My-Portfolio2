@@ -1,0 +1,165 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Ricky Gweth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body style="display:flex;flex-direction:column;min-height:100vh;">
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="logo">Ricky<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="aboutme.html">About</a>
+    <a href="contactme.html" class="hire-btn active">Hire Me</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-hero">
+  <div class="section-label fade-in">Get in touch</div>
+  <h1 class="fade-in d1">Let's Work<br>Together.</h1>
+  <p class="fade-in d2">Have a project in mind or want to hire me? Send me a message and I'll get back to you quickly.</p>
+</div>
+
+<!-- CONTACT LAYOUT -->
+<section class="contact-section">
+
+  <!-- LEFT: Info -->
+  <div class="contact-info fade-in d2">
+
+    <div class="info-block">
+      <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+      <h3>Email</h3>
+      <a href="mailto:rickygweth828@gmail.com">rickygweth828@gmail.com</a>
+    </div>
+
+    <div class="info-block">
+      <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+      <h3>Location</h3>
+      <p>San Antonio, TX — Open to remote</p>
+    </div>
+
+    <div class="info-block">
+      <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+      <h3>Response Time</h3>
+      <p>Usually within 24 hours</p>
+    </div>
+
+    <div class="info-block">
+      <h3>Socials</h3>
+      <div class="social-row" style="margin-top:12px;">
+        <a href="https://github.com/rickygweth" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/ricky-gweth-42476a393/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BaBUxpZhDT4yR09q3WwyhdA%3D%3D" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://x.com/rickronicles_ke" class="social-btn" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Form -->
+  <!--
+    ═══════════════════════════════════════════════════
+    FORMSPREE SETUP (one-time, takes 2 minutes):
+    1. Go to https://formspree.io and sign up free
+    2. Click "New Form" → name it "Portfolio Contact"
+    3. Copy your form ID (looks like: xyzabcde)
+    4. Replace YOUR_FORM_ID below with that ID
+    5. Formspree will email rickygweth828@gmail.com
+       every time someone submits this form ✓
+    ═══════════════════════════════════════════════════
+  -->
+  <form id="contact-form" class="contact-form fade-in d3"
+        action="https://formspree.io/f/xwvwbngr"
+        method="POST">
+
+    <div class="form-title">Send a message</div>
+    <div class="form-subtitle">Fill out the form below and I'll be in touch.</div>
+
+    <div class="input-row">
+      <input type="text" name="firstName" placeholder="First Name">
+      <input type="text" name="lastName" placeholder="Last Name">
+    </div>
+
+    <input type="email" name="email" placeholder="Email *" required>
+    <input type="tel" name="phone" placeholder="Phone (optional)">
+    <textarea name="message" placeholder="Tell me about your project..." required></textarea>
+
+    <!-- Formspree spam honeypot — do not remove -->
+    <input type="text" name="_gotcha" style="display:none">
+
+    <button type="submit" class="submit-btn" id="submit-btn">
+      <i class="fa-solid fa-paper-plane"></i> Send Message
+    </button>
+
+    <p id="status"></p>
+  </form>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Ricky Gweth</span>
+  <div style="display:flex;gap:20px;">
+    <a href="https://github.com/rickygweth">GitHub</a>
+    <a href="https://www.linkedin.com/in/ricky-gweth-42476a393/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3BaBUxpZhDT4yR09q3WwyhdA%3D%3D">LinkedIn</a>
+    <a href="mailto:rickygweth828@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contact-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const btn = document.getElementById('submit-btn');
+    const status = document.getElementById('status');
+    const form = e.target;
+
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+    status.textContent = '';
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        status.textContent = '✓ Message sent! I\'ll get back to you soon.';
+        status.style.color = '#c8f04d';
+        form.reset();
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Sent!';
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+          btn.disabled = false;
+          status.textContent = '';
+        }, 4000);
+      } else {
+        const data = await res.json();
+        status.textContent = data?.errors?.[0]?.message || 'Something went wrong. Please try again.';
+        status.style.color = '#ff6b6b';
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+        btn.disabled = false;
+      }
+
+    } catch (err) {
+      status.textContent = 'Network error. Please try again.';
+      status.style.color = '#ff6b6b';
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Send Message';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>

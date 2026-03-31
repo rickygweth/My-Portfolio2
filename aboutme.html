@@ -1,0 +1,201 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Ricky Gweth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="home.html" class="logo">Ricky<span>.</span>dev</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="aboutme.html" class="active">About</a>
+    <a href="contactme.html" class="hire-btn">Hire Me</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-hero">
+  <div class="section-label fade-in">Who I am</div>
+  <h1 class="fade-in d1">About Me</h1>
+  <p class="fade-in d2">A little bit about my background, what I've accomplished, and what drives me.</p>
+</div>
+
+<!-- PROFILE + CONTENT -->
+<div class="profile-section">
+
+  <!-- LEFT: Profile Card -->
+  <div class="profile-card fade-in d2">
+    <div class="profile-img-wrap">
+      <img src="images/image.png" alt="Ricky Gweth">
+    </div>
+    <div class="profile-name">Ricky Gweth</div>
+    <div class="profile-role">Full Stack Developer</div>
+    <div class="profile-location">
+      <i class="fa-solid fa-location-dot" style="color:var(--accent);font-size:0.75rem;"></i>
+      San Antonio, Texas
+    </div>
+    <div class="profile-divider"></div>
+    <div class="social-row">
+      <a href="#" class="social-btn" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="#" class="social-btn" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="social-btn" title="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="mailto:rickygweth828@gmail.com" class="social-btn" title="Email"><i class="fa-solid fa-envelope"></i></a>
+    </div>
+    <a href="contactme.html" class="contact-btn">Get In Touch</a>
+  </div>
+
+  <!-- RIGHT: Content -->
+  <div class="about-content fade-in d3">
+
+    <!-- Bio -->
+    <div class="content-block">
+      <h2><i class="fa-solid fa-user"></i> Background</h2>
+      <p>
+        I'm a dedicated Computer Science student at Northwest Vista College pursuing an Associate of Science degree.
+        Highly adaptable and committed to academic and professional growth, I'm experienced in delivering excellent
+        customer service and supporting peers through campus engagement. I'm skilled in communication, problem-solving,
+        and technical tasks, with developing experience in Python, web development, and STEM-focused projects.
+        Actively seeking internship and job opportunities in the technology field.
+      </p>
+    </div>
+
+    <!-- Stats -->
+    <div class="content-block">
+      <h2><i class="fa-solid fa-chart-simple"></i> By the Numbers</h2>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-number">5+</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">2+</div>
+          <div class="stat-label">Years Coding</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Certificates</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">1247</div>
+          <div class="stat-label">Coffees ☕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certificates carousel -->
+    <div class="content-block">
+      <h2><i class="fa-solid fa-certificate"></i> Certificates</h2>
+      <div class="certs-label">Tap the arrows to browse</div>
+
+      <div class="certs-track-wrap">
+        <div class="certs-track" id="certsTrack">
+
+          <div class="cert-slide">
+            <img src="images/Java Programming.jpeg" alt="Java Programming Certificate">
+            <div class="cert-caption">
+              <h4>Java Programming</h4>
+              <p>Core Java fundamentals and object-oriented programming</p>
+            </div>
+          </div>
+
+          <div class="cert-slide">
+            <img src="images/IT .jpeg" alt="IT Certificate">
+            <div class="cert-caption">
+              <h4>Information Technology</h4>
+              <p>Foundations of IT systems and infrastructure</p>
+            </div>
+          </div>
+
+          <div class="cert-slide">
+            <img src="images/Web Design and Development Cert.jpeg" alt="Web Design andDevelopment Certificate">
+            <div class="cert-caption">
+              <h4>Web Design and Development</h4>
+              <p>HTML, CSS, JavaScript and modern web practices</p>
+            </div>
+          </div>
+
+          <div class="cert-slide">
+            <img src="images/Python Programmimg.jpeg" alt="Python Programming Certificate">
+            <div class="cert-caption">
+              <h4>Python Programming</h4>
+              <p>Python scripting, data handling, and automation</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="carousel-controls">
+        <div class="carousel-dots" id="carouselDots"></div>
+        <div class="carousel-btns">
+          <button class="carousel-btn" id="prevBtn"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="carousel-btn" id="nextBtn"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact strip -->
+    <div class="content-block">
+      <h2><i class="fa-solid fa-envelope"></i> Let's Connect</h2>
+      <p style="margin-bottom:20px;">Open to freelance projects, collaborations, and full-time opportunities.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="mailto:rickygweth828@gmail.com" style="display:flex;align-items:center;gap:8px;background:var(--card-bg);border:1px solid var(--border);padding:10px 18px;border-radius:100px;text-decoration:none;color:var(--white);font-size:0.87rem;transition:0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <i class="fa-solid fa-envelope" style="color:var(--accent);"></i> rickygweth828@gmail.com
+        </a>
+        <a href="tel:+12105944826" style="display:flex;align-items:center;gap:8px;background:var(--card-bg);border:1px solid var(--border);padding:10px 18px;border-radius:100px;text-decoration:none;color:var(--white);font-size:0.87rem;transition:0.2s;" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+          <i class="fa-solid fa-phone" style="color:var(--accent);"></i> (210) 594-4826
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Ricky Gweth</span>
+  <div style="display:flex;gap:20px;">
+    <a href="https://github.com/rickygweth" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/ricky-gweth-42476a393/" target="_blank">LinkedIn</a>
+    <a href="mailto:rickygweth828@gmail.com">Email</a>
+  </div>
+</footer>
+
+<script>
+  const track = document.getElementById('certsTrack');
+  const dotsContainer = document.getElementById('carouselDots');
+  let current = 0;
+  const total = track.children.length;
+
+  for (let i = 0; i < total; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(index) {
+    current = (index + total) % total;
+    track.style.transform = `translateX(-${current * 100}%)`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+  setInterval(() => goTo(current + 1), 5000);
+</script>
+
+</body>
+</html>
